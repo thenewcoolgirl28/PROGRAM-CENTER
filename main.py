@@ -18,44 +18,86 @@ PINK = 255,0,255
 BLACK = 0,0,0
 WHITE = 255,255,255
 running = True
-
+answer = False
 # FONTS
-FONT_NAMES = ["LucySaid.ttf", "AnandaBlack.ttf"]
+FONT_NAMES = ["LucySaid.ttf", "AnandaBlack.ttf", "RandomWednesday.ttf"]
 Audio = pg.mixer.music.load("Sonder.mp3")
-pg.mixer.music.play(0)
+#pg.mixer.music.play(0)
 
 # DISPLAY
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 pg.display.set_caption('Flashcardiom')
 clock = pg.time.Clock()
+q = 0
 
+color = WHITE
+rquest = open('Questions.txt', 'r')
+rans = open('Answers.txt', 'r')
+
+
+
+
+questions = rquest.read().split(', ')
+answers= rans.read().split(', ')
+file = questions
 
 class Text():
-    def __init__(self, x, y):
-        self.font = pg.font.Font(f'Fonts\\{FONT_NAMES[0]}', 50)
-        self.txtsurf = self.font.render('Who was the first astronaut that set foot on the moon?', False, BLACK)
-        self.rect = self.txtsurf.get_rect()
-        txtw = self.txtsurf.get_width()
-        txth = self.txtsurf.get_height()
-        x,y = self.rect.topleft
+    def __init__(s, surface, x, y, size):
+        s.size = size
+        s.update()
+
+
         if x == 'middle':
-            x = (WIDTH//2) - (txtw//2)
+            s.rect.x = (surface.get_width() // 2) - (s.txtw // 2)
+        if y == 'middle':
+            s.rect.y = (surface.get_height() // 2) - (s.txth // 2)
+
+    def update(s):
+        s.font = pg.font.Font(f'Fonts\\{FONT_NAMES[2]}', s.size)
+        s.txtsurf = s.font.render(file[q], False, BLACK)
+        s.rect = s.txtsurf.get_rect()
+        s.txtw = s.rect.width
+        s.txth = s.txtsurf.get_height()
+
+
+
+
 
 
 def draw():
-    txt = Text('middle', 0)
+    txt = Text(screen, 'middle', 'middle', 30)
+    screen.fill(color)
     screen.blit(txt.txtsurf, txt.rect)
+    print(txt.size, txt.txtw)
 
 
 while running:
-    screen.fill(WHITE)
-    draw()
 
+    draw()
+    if answer is True:
+        color = BLUE
+        file = answers
+
+    if not answer:
+        color = WHITE
+        file = questions
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
 
-    pg.display.flip()
+        if event.type == pg.KEYDOWN:
+            key = pg.key.get_pressed()
+            if key[pg.K_RETURN]:
+                if q < len(questions) - 1:
+                    q += 1
+            elif key[pg.K_BACKSPACE]:
+                if q > -len(questions) + 1:
+                    q -= 1
+            elif key[pg.K_SPACE]:
+                answer = not answer
+
+
+    pg.display.update()
     clock.tick(60)
 
 pg.quit()
