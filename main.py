@@ -33,7 +33,7 @@ FONT_NAMES = ["LucySaid.ttf", "AnandaBlack.ttf", "RandomWednesday.ttf"]
 Audio = pg.mixer.music.load("Sonder.mp3")
 
 papaflik = "dry-leaves-rustling.mp3"
-pg.mixer.music.play(-1)
+#pg.mixer.music.play(-1)
 
 # DISPLAY
 q = 0
@@ -114,10 +114,6 @@ class Mode():
         s._answer_mode = answer
         s._user_text = user_text
         s._file = file
-
-
-
-
     @property
     def edit_mode(s):
         return s._edit_mode
@@ -149,11 +145,7 @@ class Mode():
     @user_text.setter
     def user_text(s, value):
         s._user_text = value
-
-
-
 mode = Mode()
-
 if mode.answer_mode is True:
 #    mode.file = answers
     mode.user_text = mode.file[q]
@@ -184,23 +176,21 @@ class Button():
         else:
             s.image = Spritesheet("icons\\Button4.png").get_sprite(0, 0, 359, 131, WHITE)
         return False
-
-
 button = Button(screen)
 button.rect.x, button.rect.y = WIDTH,HEIGHT
 def filey():
     if mode.answer_mode is False:
-        aquest = open('Questions.txt', 'w')
-        aquest.write(mode.user_text)
-        aquest.close()
-
-
+        with open('Questions.txt', 'r+') as aquest:
+            aquest.write(mode.user_text)
 
     if mode.answer_mode is True:
-        wans = open('Answers.txt', 'w')
-        wans.write(mode.user_text)
-        wans.close()
-    text = mode.user_text.split('(/)')[q]
+        with open('Answers.txt', 'r+') as wans:
+            wans.seek(1)
+            wans.write(mode.user_text)
+            wans.flush()
+
+
+    text = mode.file[q]
     txt = Text(screen, 'middle', 'middle', 30, text)
     return txt
 
@@ -219,11 +209,7 @@ def draw():
     screen.blit(counter.txtsurf, counter.rect)
     screen.blit(button.image, button.rect, (0, 0, 359, 130))
 
-
-
-
 while running:
-
     mouse_pos = pg.mouse.get_pos()
     #filey(WHITE, user_text, file)
     if mode.answer_mode is True:
@@ -235,12 +221,8 @@ while running:
         mode.file = questions
     print(mode.answer_mode)
     print(mode.user_text)
-    print(button.rect.y, '', button.rect.x)
+    #print(button.rect.y, '', button.rect.x)
     draw()
-
-
-
-
     if (button.rect.x > (WIDTH-359)):
         button.rect.x -= 1.5
 
@@ -251,13 +233,13 @@ while running:
         button.rect.x = (WIDTH-359)
         button.rect.y = (HEIGHT-Edit_button.get_height()-30)
 
-
     if button.rect.x <= (WIDTH-359) and button.rect.y <= (HEIGHT-Edit_button.get_height()-30):
         button_here = True
         button_up = False
 
     if q < -3:
         q = -3
+        mode.user_text.join(mode.file[q],mode.user_text)
     elif q > 3:
         q = 3
     for event in pg.event.get():
@@ -281,18 +263,16 @@ while running:
                         mode.user_text = mode.user_text[:-1]
                     else:
                         mode.user_text += event.unicode
-
                 else:
                     mode.user_text += ''
 
                 if key[pg.K_TAB]:
                     mode.answer_mode = not mode.answer_mode
-                    pg.mixer.Sound(papaflik).play(0)
+                    #pg.mixer.Sound(papaflik).play(0)
                 if key[pg.K_ESCAPE]:
                     mode.edit_mode = False
             if key[pg.K_RIGHT]:
                 if mode.answer_mode is False:
-
                    if q < len(questions) -1 and q >= -len(questions):
                         q += 1
                 if mode.answer_mode is True and isinstance(answers, list):
@@ -309,12 +289,8 @@ while running:
             elif key[pg.K_SPACE]:
                 if mode.edit_mode is False:
                     mode.answer_mode = not mode.answer_mode
-                    pg.mixer.Sound(papaflik).play(0)
-
-
-
+                    #pg.mixer.Sound(papaflik).play(0)
     pg.display.flip()
     clock.tick(60)
-
 pg.quit()
 sys.exit()
