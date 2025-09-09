@@ -43,32 +43,6 @@ I’m tracking bugs, fixes, and new features as I go:
 ## 📷 Screenshots / Demo  
 > *(Add screenshots or a short GIF here — this makes the project stand out on GitHub!)*  
 
-Example:  
-```markdown
-![Flashcard Demo](demo.gif)
-💻 How to Run
-Clone this repository:
-
-bash
-Copy code
-git clone https://github.com/yourusername/flashcard-app.git
-cd flashcard-app
-Install dependencies:
-
-bash
-Copy code
-pip install pygame
-Run the app:
-
-bash
-Copy code
-python main.py
-📌 Next Steps
-
-Implement quiz mode
-
-Polish UI
-
 🙌 Acknowledgments
 Built with Pygame
 
