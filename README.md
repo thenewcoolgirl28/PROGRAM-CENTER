@@ -41,7 +41,19 @@ I’m tracking bugs, fixes, and new features as I go:
 ---
 
 ## 📷 Screenshots / Demo  
-> *(Add screenshots or a short GIF here — this makes the project stand out on GitHub!)*  
+> *(Add screenshots or a short GIF here — this makes the project stand out on GitHub!)*
+>
+> # Font links
+https://fontesk.com/flemmatico-font/
+https://fontesk.com/super-maples-font/
+https://fontesk.com/super-trend-font/
+https://www.creativefabrica.com/product/most-popular-kids-font-bundle/ref/78781/
+https://fontesk.com/chicoree-font/
+https://fontesk.com/simplex-sans-font/
+https://fontesk.com/stoewer-uberschrift-font/
+https://fontesk.com/workear-font/
+https://fontesk.com/zalando-sans-typeface/
+https://fontesk.com/casually-serious-font/
 
 🙌 Acknowledgments
 Built with Pygame
