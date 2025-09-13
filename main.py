@@ -4,7 +4,7 @@
 # IMPORTS
 
 from Config import *
-from Buttons import*
+from spri import*
 
 import sys, Fonts
 
@@ -39,7 +39,7 @@ def filey():
     filetxt = mode.file[q][usertxtlen:]
     text = (mode.user_text+filetxt)
 
-    txt = Text(screen, 'middle', 'middle', 30, text)
+    txt = Text(screen, 'middle', 'middle', 18, text, True)
     return txt
 
 def draw():
@@ -55,22 +55,19 @@ def draw():
         button.button_click(mouse_pos, pg.mouse.get_pressed()[0])
         screen.blit(button.image, button.rect, (0, 0, 359, 130))
         if mode.edited == False:
-            txt = Text(screen, 'middle', 'middle', 30, mode.file)
+            txt = filey()
         else:
             txt = filey()
 
+    if txt.prg is (False or None):
+        screen.blit(txt.txtsurf, txt.rect)
 
-
-
-
-
-    screen.blit(txt.txtsurf, txt.rect)
-    screen.blit(counter.txtsurf, counter.rect)
-
+        screen.blit(counter.txtsurf, counter.rect)
 
 while running:
     mouse_pos = pg.mouse.get_pos()
     #filey(WHITE, user_text, file)
+
 
     if mode.answer_mode is True:
         color = BLUE
@@ -151,7 +148,11 @@ while running:
                 if mode.edit_mode is False:
                     mode.user_text = ''
                     mode.answer_mode = not mode.answer_mode
-                    #pg.mixer.Sound(papaflik).play(0)
+                    pg.mixer.Sound(papaflik).play(0)
+    pg.display.flip()
+    clock.tick(60)
+pg.quit()
+sys.exit()
     pg.display.flip()
     clock.tick(60)
 pg.quit()
