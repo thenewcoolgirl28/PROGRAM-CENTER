@@ -24,12 +24,14 @@ pg.init()
 
 
 # FONTS
-FONT_NAMES = ["LucySaid.ttf", "AnandaBlack.ttf", "RandomWednesday.ttf"]
+Font_states = [". Bold", "-Regular", "-Black"]
+FONT_NAMES = ["Chicoree Em", "SimplexSans", "ZalandoSans"]
+fn = FONT_NAMES[0]
 
-#Audio = pg.mixer.music.load("Sonder.mp3")
+Audio = pg.mixer.music.load("Sonder.mp3")
 
 papaflik = "dry-leaves-rustling.mp3"
-#pg.mixer.music.play(-1)
+pg.mixer.music.play(-1)
 
 # DISPLAY
 q = 0
