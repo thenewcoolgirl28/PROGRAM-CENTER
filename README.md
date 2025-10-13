@@ -6,7 +6,7 @@ This project is a learning tool and part of my journey into Python game developm
 ---
 
 ## 🎯 Goal  
-To build a working flashcard app in Pygame where:  
+To build a working flashcard app in Pygame, where:  
 - Users can flip through flashcards.  
 - Buttons respond to hover and click events.  
 - Multiple pages/screens can be navigated.  
@@ -20,8 +20,8 @@ To build a working flashcard app in Pygame where:
 ✅ Buttons disappear when clicked  
 ✅ Multiple pages (Answer page and Question page)  
 ⬜ Save/load flashcards from a file (JSON/CSV) (optional) 
-⬜ Quiz mode with scoring system  
-⬜ Timer challenge mode  
+✅ Quiz mode with scoring system  
+✅ Timer challenge mode  
 
 ---
 
@@ -33,12 +33,10 @@ I’m tracking bugs, fixes, and new features as I go:
 - **Buttons hidden on screen** → Fixed ✅  
 - **Button hover image not showing** → Fixed ✅  
 - **Buttons not disappearing after click** → Fixed ✅  
-- **Page navigation (Question Page → Answer Page)** → Completed ✅  
+- **Page navigation (Question Page → Answer Page)** → Completed ✅
+- **Button not working after click** → Fixed ✅
+  **Project goals complete**
  
-
-*(timestamps are from my coding sessions to track debugging progress)*  
-
----
 
 ## 📷 Screenshots / Demo  
 > *(Add screenshots or a short GIF here — this makes the project stand out on GitHub!)*
@@ -59,3 +57,4 @@ https://fontesk.com/casually-serious-font/
 Built with Pygame
 
 Inspired by my interest in making interactive learning tools
+6 months to complpete.
