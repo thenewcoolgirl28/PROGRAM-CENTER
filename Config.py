@@ -4,10 +4,26 @@ WIDTH, HEIGHT = 800, 600
 
 # COLORS
 RED = 255, 0, 0
+ORANGE = 255, 192, 0
+PALE = 250, 224, 192
+LCREAM =240, 224, 180
+CREAM = 255, 224, 176
+BEIGE = 240, 200, 128
+BROWN = 96, 56, 32
+YELLOW = 255, 255, 0
+DYELLOW = 224, 224, 0
+LBLUE = 0,255,255
 BLUE = 0, 0, 255
+DBLUE = 0,0,192
+DDBLUE = 0,0, 176
+CYAN = 0,192,192
+DCYAN = 0, 112, 112
 GREEN = 0, 255, 0
+LLPINK = 255, 112, 255
+LPINK = 255,96,255
 PINK = 255, 0, 255
 BLACK = 0, 0, 0
+GREY = 96, 96, 96
 WHITE = 255, 255, 255
 
 running = True
@@ -15,6 +31,7 @@ answer = False
 button_up = False
 button_here = False
 edit_mode = False
+add_mode = False
 edited = False
 user_text = ''
 
@@ -31,10 +48,9 @@ fn = FONT_NAMES[0]
 Audio = pg.mixer.music.load("Sonder.mp3")
 
 papaflik = "dry-leaves-rustling.mp3"
-pg.mixer.music.play(-1)
+#pg.mixer.music.play(-1)
 
 # DISPLAY
-q = 0
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 Edit_button = pg.image.load("icons\\Button4.png").convert()
 pg.display.set_caption('Flashcardiom')
@@ -45,9 +61,7 @@ clock = pg.time.Clock()
 
 
 color = WHITE
-rquest = open('Questions.txt', 'r+')
+
 rans = open('Answers.txt', 'r+')
 
-
-
-
+ans = rans.read()
