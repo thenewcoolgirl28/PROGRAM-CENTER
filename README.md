@@ -56,5 +56,6 @@ https://fontesk.com/casually-serious-font/
 🙌 Acknowledgments
 Built with Pygame
 
-Inspired by my interest in making interactive learning tools
-6 months to complete.
+Inspired by my interest in making interactive learning tools.
+
+It took 6 months to complete.
