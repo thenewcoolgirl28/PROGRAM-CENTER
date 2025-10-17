@@ -4,8 +4,11 @@
 import os, sys, Fonts, math
 from Config import *
 from spri import*
+
+
 button.rect.x, button.rect.y = WIDTH,HEIGHT
 save_button.rect.x, save_button.rect.y = WIDTH-740,HEIGHT-150
+
 class Game():
     def __init__(s):
         # all the Game's instances are declared
@@ -31,18 +34,18 @@ class Game():
     def filey(s, x,y, limit: int = 700):
         """A method that updates the text file changes
          and delivers an edited file as an object"""
-        with open('Answers.txt', 'r') as an: #this 'with' statement is for exposing its contents
-            alines = an.readlines() # to insert 'insert text' into a variable 'alines'
+        with open(resource_path(os.path.join('Answers.txt')), 'r') as an: #this 'with' statement is for exposing its contents
+            alines = an.readlines() # to insert 'insert text into a variable 'alines'
             if s.hasnl is False and len(alines) < 2:
                 alines += f"{'insert text'}" + '\ninsert text'
             if len(alines) > 1:
                 s.hasnl = True
-        with open('Answers.txt', 'w') as an: # writes whatever is the parameter to the file with newlines
+        with open(resource_path(os.path.join('Answers.txt')), 'w') as an: # writes whatever is the parameter to the file with newlines
             an.writelines(alines)
             s.hasnl = False
         usertxtlen = len(mode.user_text[0:])
         if mode.answer_mode is False:# it is the same with question
-            with open('Questions.txt', 'r') as qu:#
+            with open(resource_path(os.path.join('Questions.txt')), 'r') as qu:#
                 lines = qu.readlines()
                 try:
                     indcou = len(lines[s.q]) - 1
@@ -65,17 +68,17 @@ class Game():
                 else:
                     if mode.add_mode is False:
                         lines[s.q] = f'{mode.user_text}'+'\n'
-            with open('Questions.txt', 'w') as qu: # from here the edit is then applied to the file
+            with open(resource_path(os.path.join('Questions.txt')), 'w') as qu: # from here the edit is then applied to the file
                 qu.writelines(lines)
-            with open('Questions.txt', 'r') as qu: # then it extracts contents from the file to the variable
+            with open(resource_path(os.path.join('Questions.txt')), 'r') as qu: # then it extracts contents from the file to the variable
                 mode.file = qu.readlines()
                 s.txt_bound = len(mode.file)
         if mode.answer_mode is True:# it is the same process: for the answer file.
-            with open('Answers.txt', 'r') as an:
+            with open(resource_path(os.path.join('Answers.txt')), 'r') as an:
                 lines = an.readlines()
                 try:
                     indcou = len(lines[s.q]) - 1
-                except IndexError: # instead of index error, add to the last sentence a newline and insert text
+                except IndexError: # instead of index error add to the last sentence a newline and insert text
                     if (s.txt_bound - 1) < (len(mode.questions) - 1) and s.hasnl is True:
                         lines[-1] += '\ninsert text'
                 if mode.edit_mode is True:  # this is where the editing takes place
@@ -90,9 +93,9 @@ class Game():
                     else:
                         if mode.add_mode is False:
                             lines[s.q] = f'{mode.user_text}' + '\n'
-                with open('Answers.txt', 'w') as an:  # from here the edit is then applied to the file from the buffer representative: 'lines'
+                with open(resource_path(os.path.join('Answers.txt')), 'w') as an:  # from here the edit is then applied to the file from the buffer representitive: 'lines'
                     an.writelines(lines)
-                with open('Answers.txt', 'r') as an:  # then it extracts all sentences from the file to the variable as a list
+                with open(resource_path(os.path.join('Answers.txt')), 'r') as an:  # then it extracts all sentences from the file to the variable as a list
                     mode.file = an.readlines()
                     s.txt_bound = len(mode.file)
         text = mode.file[s.q]
@@ -104,16 +107,16 @@ class Game():
         counter = Text(screen, 755, 0, 30, f'{s.q+1}',0, False,None, BLACK) # counter is used to show which flashcard you are on by number
         if s.start is True: # this statement specifically will only effect the start menu function
             s.screen_color = LBLUE
-            # start button blitting and assignment
+            # start button blitting and assignation
             screen.blit(start_button.image, start_button.rect)
             start_button.clicked = start_button.button_click(mouse_pos, pg.mouse.get_pressed()[0])
-            # test (practice) button blitting and assignment
+            # test (practice) button blitting and assignation
             res_dict =start_button.test_button_click(mouse_pos, pg.mouse.get_pressed()[0], [pract_button.image_path[0], pract_button.image_path[-1]], 0, 131)
             test_image = res_dict['image']
             test_rect = res_dict['rect']
             s.test_clicked = res_dict['clicked']
             screen.blit(test_image, test_rect, (0, 0, 359, 130))
-        if s.page1_running is True:# this statement specifically will only affect the page function
+        if s.page1_running is True:# this statement specifically will only effect the page function
             if mode.answer_mode is True:
                 s.screen_color = BLUE
                 mode.file = mode.answers
@@ -126,8 +129,8 @@ class Game():
                 txt = s.filey((screen.get_width() // 2) - 85,(screen.get_height() // 2)-75)
                 if s.q == s.txt_bound-1 and s.q != -1:
                     res_dict4 = start_button.add_button_click(mouse_pos, pg.mouse.get_pressed()[0], [
-                        Spritesheet("icons\\+button.png").get_sprite(114, 19, 134, 93, WHITE),
-                        Spritesheet("icons\\+button.png").get_sprite(477, 19, 134, 93, WHITE)], 500, save_button.rect.y+23)
+                        Spritesheet(resource_path(os.path.join("icons","+button.png"))).get_sprite(114, 19, 134, 93, WHITE),
+                        Spritesheet(resource_path(os.path.join("icons","+button.png"))).get_sprite(477, 19, 134, 93, WHITE)], 500, save_button.rect.y+23)
                     add_image = res_dict4['image4']
                     add_rect = res_dict4['rect4']
                     s.add_clicked = res_dict4['clicked4']
@@ -152,14 +155,14 @@ class Game():
             scorer = Text(screen,650, 0, 30, f'Score:{round(s.score)}',s.q, False, None, CREAM)
             if (s.manual_clicked or s.challenge_clicked) == (False or 0):
                 res_dict2 = start_button.manual_button_click(mouse_pos, pg.mouse.get_pressed()[0], [
-                    Spritesheet("icons\\Button.png").get_sprite(0, 0, 359, 98, WHITE),
-                    Spritesheet("icons\\Button.png").get_sprite(364, 0, 359, 98, WHITE)], 30, 262)
+                    Spritesheet(resource_path(os.path.join("icons","Button.png"))).get_sprite(0, 0, 359, 98, WHITE),
+                    Spritesheet(resource_path(os.path.join("icons","Button.png"))).get_sprite(364, 0, 359, 98, WHITE)], 30, 262)
                 manual_image = res_dict2['image2']
                 manual_rect = res_dict2['rect2']
                 s.manual_clicked = res_dict2['clicked2']
                 res_dict3 = start_button.challenge_button_click(mouse_pos, pg.mouse.get_pressed()[0],
-                    [Spritesheet("icons\\Button2.png").get_sprite(0, 0, 359, 98, WHITE),
-                     Spritesheet("icons\\Button2.png").get_sprite(364, 0, 359, 98, WHITE)],409, 262)
+                    [Spritesheet(resource_path(os.path.join("icons","Button2.png"))).get_sprite(0, 0, 359, 98, WHITE),
+                     Spritesheet(resource_path(os.path.join("icons","Button2.png"))).get_sprite(364, 0, 359, 98, WHITE)],409, 262)
                 challenge_image = res_dict3['image3']
                 challenge_rect = res_dict3['rect3']
                 s.challenge_clicked = res_dict3['clicked3']
@@ -288,7 +291,7 @@ class Game():
                     try:
                         if key[pg.K_TAB] and mode.edit_mode is True:
                             mode.answer_mode = not mode.answer_mode
-                            pg.mixer.Sound(f"Audio\\{papaflik}").play(0)
+                            pg.mixer.Sound(resource_path(os.path.join("Audio",f"{papaflik}"))).play(0)
                             mode.user_text = mode.user_text[:-1]
                     except IndexError:
                         print('The length of each answer is different from\n the length of each question.')
@@ -313,7 +316,7 @@ class Game():
                             mode.user_text = ''
                             mode.answer_mode = not mode.answer_mode
                             s.hasnl = not s.hasnl
-                            pg.mixer.Sound(f'Audio\\{papaflik}').play(0)
+                            pg.mixer.Sound(resource_path(os.path.join("Audio",f'{papaflik}'))).play(0)
     def quiz_page(s):
         s.quiz = True
         s.manual_clicked = False
@@ -326,9 +329,9 @@ class Game():
         s.test_clicked = False
         mode.user_text = ''
         while s.quiz:
-            with open('Questions.txt', 'r') as qu:
+            with open(resource_path(os.path.join('Questions.txt')), 'r') as qu:
                 questions = qu.readlines()
-            with open('Answers.txt', 'r') as an:
+            with open(resource_path(os.path.join('Answers.txt')), 'r') as an:
                 answers = an.readlines()
             s.draw()
             if s.q < -s.txt_bound+1:
@@ -402,7 +405,7 @@ class Game():
 g = Game()
 while g.run:
     if g.music_on is True:
-        pg.mixer.music.load(Audio)
+        pg.mixer.music.load(resource_path(os.path.join("Audio",Audio)))
         pg.mixer.music.play(-1)
     else:
         pg.mixer.music.unload()
