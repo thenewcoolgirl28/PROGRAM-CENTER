@@ -20,11 +20,7 @@ def middle_pos(window, x, y, width, height):
 def display_text(window, txt, pos, font, color, color2, limit):
     wspace = font.size(' ')[0]
     collection = [word.split(' ') for word in txt.splitlines()]
-
-
     x, y = pos
-
-
     for lines in collection:
         for words in lines:
             word_surface = font.render(words, False, color, color2)
@@ -41,7 +37,6 @@ def display_text(window, txt, pos, font, color, color2, limit):
 class Spritesheet():
     def __init__(s, surface):
         s.sheet = pg.image.load(surface).convert()
-
     def get_sprite(s, x, y, width, height, colorkey=None):
         sprite = pg.Surface([width, height])
         sprite.blit(s.sheet, (0,0), (x, y,width, height))
@@ -66,35 +61,30 @@ class Mode():
     @add_mode.setter
     def add_mode(s, value):
         s._add_mode = value
-
     @property
     def edit_mode(s):
         return s._edit_mode
     @edit_mode.setter
     def edit_mode(s, value):
         s._edit_mode = value
-
     @property
     def edited(s):
         return s._edited
     @edited.setter
     def edited(s, value):
         s._edited = value
-
     @property
     def answer_mode(s):
         return s._answer_mode
     @answer_mode.setter
     def answer_mode(s, value):
         s._answer_mode = value
-
     @property
     def file(s):
         return s._file
     @file.setter
     def file(s, value):
         s._file = value
-
     @property
     def user_text(s):
         return s._user_text
@@ -168,12 +158,13 @@ class Start():
             x = directions[0]
             y = directions[1]
             if x == 'middle':
-                s.rect.x = (surface.get_width() // 2) - 359//2
+                s.rect.x = (surface.get_width() // 2) - s.image.get_width()//2
             if y == 'middle':
                 s.rect.y = (surface.get_height() // 2) - (s.image.get_height() // 2)
-        else:
-            s.rect.x = 0
-            s.rect.y = 0
+            if x != 'middle':
+                s.rect.x = directions[0]
+            if y != 'middle':
+                s.rect.y = directions[1]
     def button_click(s,pos, pressed):
         """create a function for the current assigned button variable"""
         if s.rect.collidepoint(pos):
@@ -276,7 +267,6 @@ class Cancel():
         else:
             s.image = s.image_path[0]
         return False
-
 class Practice():
     def __init__(s, image_path, surface, directions=None):
         s.image_path = image_path
@@ -284,9 +274,7 @@ class Practice():
         s.rect = s.image.get_rect()
         s.w, s.h = s.image.get_size()
         s.clicked = False
-
         pg.sprite.Sprite.__init__(s)
-
         if directions is not None:
             x = directions[0]
             y = directions[1]
@@ -297,8 +285,6 @@ class Practice():
         else:
             s.rect.x = 0
             s.rect.y = surface.get_height() - s.h
-
-
     def button_click(s,pos, pressed):
         if s.rect.collidepoint(pos):
             s.image = s.image_path[-1]
@@ -309,7 +295,6 @@ class Practice():
         else:
             s.image = s.image_path[0]
         return False
-
 class Text():
     def __init__(s, surface, x, y, size, txt, idx, paragraph: bool= None, limitw:int = None,  color: int=None, bg: int=None):
         s.size = size
@@ -321,9 +306,7 @@ class Text():
         s.prg= paragraph
         s.color, s.bg = color, bg
         s.x, s.y = x, y
-
         s.update()
-
     def make_parag(s, color=None, bg=None):
         if s.limitw is None:
             s.limitw = 700
@@ -331,10 +314,7 @@ class Text():
             display_text(s.win, s.txt[s.idx], [s.x, s.y], s.font, BLACK, None, s.limitw)
         elif not(isinstance(s.txt, list)):
             display_text(s.win, s.txt, [s.x, s.y], s.font, BLACK, None, s.limitw)
-
-
     def craft_original_txt(s, color=None, bg=None):
-
         if not(color is None):
             if isinstance(s.txt, list):
                 if s.idx <= -len(s.txt):
@@ -362,6 +342,6 @@ class Text():
 mode = Mode()
 pract_button = Practice([Spritesheet("icons\\Button7.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button7.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
 cancel_button = Cancel([Spritesheet("icons\\Button5.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button5.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
-start_button = Start([Spritesheet("icons\\Button3.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button3.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
+start_button = Start([Spritesheet("icons\\Button3.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button3.png").get_sprite(363, 0, 359, 131, WHITE)],screen, [0,0])
 save_button = Save([Spritesheet("icons\\Button6.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button6.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
 button = Edit([Spritesheet("icons\\Button4.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button4.png").get_sprite(364, 0, 359, 131, WHITE)],screen)
