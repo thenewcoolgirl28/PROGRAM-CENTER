@@ -1,7 +1,22 @@
 import pygame as pg
+import os
+import sys
+
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+
 WIDTH, HEIGHT = 800, 600
 
-# COLORS 
+# COLORS
 RED = 255, 0, 0
 ORANGE = 255, 192, 0
 PALE = 250, 224, 192
@@ -40,18 +55,18 @@ pg.init()
 Font_states = [". Bold", "-Regular", "-Black"]
 FONT_NAMES = ["Chicoree Em", "SimplexSans", "ZalandoSans"]
 fn = FONT_NAMES[0]
-
 # AUDIO
+
 Audio = "Sonder.mp3"
 papaflik = "dry-leaves-rustling.mp3"
 
 # DISPLAY
 screen = pg.display.set_mode((WIDTH, HEIGHT))
-Edit_button = pg.image.load("icons\\Button4.png").convert()
+Edit_button = pg.image.load(resource_path(os.path.join("icons","Button4.png")))
 pg.display.set_caption('Flashcardiom')
-pg.display.set_icon(pg.image.load("icons\icon.png").convert())
+pg.display.set_icon(pg.image.load(resource_path(os.path.join("icons","icon.png"))))
 shortcuts =[pg.K_TAB, pg.K_INSERT, pg.K_ESCAPE, pg.K_PAGEUP, pg.K_PAGEDOWN, pg.K_NUMLOCK, pg.K_HOME, pg.K_LSHIFT, pg.K_RSHIFT, pg.K_LALT, pg.K_RALT]
 clock = pg.time.Clock()
 color = WHITE
-rans = open('Answers.txt', 'r+')
+rans = open(resource_path(os.path.join('Answers.txt')), 'r+')
 ans = rans.read()
