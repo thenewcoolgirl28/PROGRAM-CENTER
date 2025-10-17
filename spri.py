@@ -1,8 +1,10 @@
 import os
 from Config import *
 from tkinter import messagebox
-rquest = open('Questions.txt', 'r+')
-rans = open('Answers.txt', 'r+')
+
+
+rquest = open(resource_path(os.path.join('Questions.txt')), 'r+')
+rans = open(resource_path(os.path.join('Answers.txt')), 'r+')
 window_width, window_height = screen.get_size()
 def middle_pos(window, x, y, width, height):
     window_width, window_height = window.get_size()
@@ -44,9 +46,9 @@ class Spritesheet():
         return sprite
 class Mode():
     def __init__(s):
-        with open('Questions.txt', 'r'):
+        with open(resource_path(os.path.join('Questions.txt')), 'r'):
             s.questions = rquest.readlines()
-        with open('Answers.txt', 'r'):
+        with open(resource_path(os.path.join('Answers.txt')), 'r'):
             s.answers = rans.readlines()
         s.file = s.questions
         s._edit_mode = edit_mode
@@ -298,7 +300,7 @@ class Practice():
 class Text():
     def __init__(s, surface, x, y, size, txt, idx, paragraph: bool= None, limitw:int = None,  color: int=None, bg: int=None):
         s.size = size
-        s.font = pg.font.Font(f'Fonts\\OFL\\{fn}\\fonts\\otf\\{fn}{Font_states[0]}.otf', s.size)
+        s.font = pg.font.Font(resource_path(os.path.join("Fonts","OFL",f"{fn}","fonts","otf",f'{fn}{Font_states[0]}.otf')), s.size)
         s.win = surface
         s.idx=idx
         s.txt = txt
@@ -340,8 +342,9 @@ class Text():
         elif s.prg is False:
             s.craft_original_txt(s.color, s.bg)
 mode = Mode()
-pract_button = Practice([Spritesheet("icons\\Button7.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button7.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
-cancel_button = Cancel([Spritesheet("icons\\Button5.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button5.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
-start_button = Start([Spritesheet("icons\\Button3.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button3.png").get_sprite(363, 0, 359, 131, WHITE)],screen, [0,0])
-save_button = Save([Spritesheet("icons\\Button6.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button6.png").get_sprite(363, 0, 359, 131, WHITE)],screen)
-button = Edit([Spritesheet("icons\\Button4.png").get_sprite(0, 0, 359, 131, WHITE),Spritesheet("icons\\Button4.png").get_sprite(364, 0, 359, 131, WHITE)],screen)
+
+pract_button = Practice([Spritesheet(resource_path(os.path.join("icons","Button7.png"))).get_sprite(0, 0, 359, 131, WHITE),Spritesheet(resource_path(os.path.join("icons","Button7.png"))).get_sprite(363, 0, 359, 131, WHITE)],screen)
+cancel_button = Cancel([Spritesheet(resource_path(os.path.join("icons","Button5.png"))).get_sprite(0, 0, 359, 131, WHITE),Spritesheet(resource_path(os.path.join("icons","Button5.png"))).get_sprite(363, 0, 359, 131, WHITE)],screen)
+start_button = Start([Spritesheet(resource_path(os.path.join("icons","Button3.png"))).get_sprite(0, 0, 359, 131, WHITE),Spritesheet(resource_path(os.path.join("icons","Button3.png"))).get_sprite(363, 0, 359, 131, WHITE)],screen, [0,0])
+save_button = Save([Spritesheet(resource_path(os.path.join("icons","Button6.png"))).get_sprite(0, 0, 359, 131, WHITE),Spritesheet(resource_path(os.path.join("icons","Button6.png"))).get_sprite(363, 0, 359, 131, WHITE)],screen)
+button = Edit([Spritesheet(resource_path(os.path.join("icons","Button4.png"))).get_sprite(0, 0, 359, 131, WHITE),Spritesheet(resource_path(os.path.join("icons","Button4.png"))).get_sprite(364, 0, 359, 131, WHITE)],screen)
