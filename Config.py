@@ -1,8 +1,7 @@
 import pygame as pg
-
 WIDTH, HEIGHT = 800, 600
 
-# COLORS
+# COLORS 
 RED = 255, 0, 0
 ORANGE = 255, 192, 0
 PALE = 250, 224, 192
@@ -26,6 +25,7 @@ BLACK = 0, 0, 0
 GREY = 96, 96, 96
 WHITE = 255, 255, 255
 
+# BOOL FOR MODE
 running = True
 answer = False
 button_up = False
@@ -34,34 +34,24 @@ edit_mode = False
 add_mode = False
 edited = False
 user_text = ''
-
 pg.init()
-# CONSTANTS
-
-
 
 # FONTS
 Font_states = [". Bold", "-Regular", "-Black"]
 FONT_NAMES = ["Chicoree Em", "SimplexSans", "ZalandoSans"]
 fn = FONT_NAMES[0]
 
-Audio = pg.mixer.music.load("Sonder.mp3")
-
+# AUDIO
+Audio = "Sonder.mp3"
 papaflik = "dry-leaves-rustling.mp3"
-#pg.mixer.music.play(-1)
 
 # DISPLAY
 screen = pg.display.set_mode((WIDTH, HEIGHT))
 Edit_button = pg.image.load("icons\\Button4.png").convert()
 pg.display.set_caption('Flashcardiom')
-
+pg.display.set_icon(pg.image.load("icons\icon.png").convert())
 shortcuts =[pg.K_TAB, pg.K_INSERT, pg.K_ESCAPE, pg.K_PAGEUP, pg.K_PAGEDOWN, pg.K_NUMLOCK, pg.K_HOME, pg.K_LSHIFT, pg.K_RSHIFT, pg.K_LALT, pg.K_RALT]
 clock = pg.time.Clock()
-
-
-
 color = WHITE
-
 rans = open('Answers.txt', 'r+')
-
 ans = rans.read()
